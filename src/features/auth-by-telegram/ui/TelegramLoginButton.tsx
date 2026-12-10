@@ -1,20 +1,33 @@
 import { Button } from '@/shared/ui/button'
 import { TelegramIcon } from '@/shared/ui/icons'
+import { useTelegramLogin } from '../model/useTelegramLogin'
+import styles from './TelegramLoginButton.module.scss'
 
 interface ITelegramLoginButtonProps {
   className?: string
 }
 
 export function TelegramLoginButton({ className }: ITelegramLoginButtonProps) {
-  const handleClick = () => {
-    // TODO: Telegram Login Widget → POST /auth/telegram,
-    // затем переход на /resumes (десктоп) или /onboarding (мобилка).
-  }
+  const { login, isPending, error } = useTelegramLogin()
 
   return (
-    <Button size="lg" fullWidth className={className} onClick={handleClick}>
-      <TelegramIcon />
-      Войти через Telegram
-    </Button>
+    <div className={styles.root}>
+      <Button
+        size="lg"
+        fullWidth
+        className={className}
+        onClick={login}
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        <TelegramIcon />
+        {isPending ? 'Входим…' : 'Войти через Telegram'}
+      </Button>
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
+    </div>
   )
 }
