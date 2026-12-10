@@ -1,0 +1,254 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.header {
+  padding: 20px 32px;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+/* ---------- Интро ---------- */
+
+.intro {
+  flex: 999 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.steps {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.step {
+  flex: 1 1 200px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stepNumber {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-accent-strong);
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stepTitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stepDescription {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Карточка входа ---------- */
+
+.card {
+  flex: 1 1 360px;
+  max-width: 420px;
+  padding: 36px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.note {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-button);
+  background: var(--color-surface-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.noteIcon {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ---------- Мобилка ---------- */
+
+@include mobile {
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .header {
+    padding: 72px 24px 0;
+  }
+
+  .main {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 56px 24px 40px;
+    gap: 36px;
+  }
+
+  .intro {
+    flex: none;
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .steps {
+    margin-top: 22px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .step {
+    flex: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .stepNumber {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stepMobileText {
+    padding-top: 3px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /* Блок входа прижат к низу экрана, без карточки */
+  .card {
+    flex: none;
+    max-width: none;
+    margin-top: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    gap: 14px;
+  }
+
+  .cardTitle,
+  .cardText {
+    display: none;
+  }
+
+  .loginButton {
+    height: var(--button-height-lg);
+    border-radius: var(--radius-button-lg);
+  }
+
+  .note {
+    padding: 0;
+    background: none;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .noteIcon {
+    display: none;
+  }
+}

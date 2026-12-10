@@ -1,0 +1,20 @@
+// Брейкпоинты. CSS-переменные нельзя использовать в media-запросах,
+// поэтому они объявлены как SCSS-переменные и миксины.
+//
+// Подключение в модуле: @use '@/shared/styles/breakpoints' as *;
+
+$breakpoint-mobile: 768px;
+
+// < 768px — мобилка (нижнее меню)
+@mixin mobile {
+  @media (max-width: #{$breakpoint-mobile - 1px}) {
+    @content;
+  }
+}
+
+// ≥ 768px — десктоп (боковое меню)
+@mixin desktop {
+  @media (min-width: $breakpoint-mobile) {
+    @content;
+  }
+}

@@ -1,0 +1,45 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-text);
+  color: #fff;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+@include mobile {
+  .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .name {
+    font-size: 18px;
+  }
+}

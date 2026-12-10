@@ -19,6 +19,13 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      '@typescript-eslint/naming-convention': [
+        'error',
+        { selector: 'typeAlias', format: ['PascalCase'], prefix: ['T'] },
+        { selector: 'interface', format: ['PascalCase'], prefix: ['I'] },
+      ],
+    },
   },
   prettier,
 ])

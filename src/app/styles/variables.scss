@@ -1,0 +1,52 @@
+:root {
+  /* Типографика */
+  --font-family: 'Inter', system-ui, sans-serif;
+
+  /* Фон и поверхности */
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f4f6;
+  --color-border: #e5e7eb;
+  --color-input-border: #d1d5db;
+
+  /* Текст */
+  --color-text: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #374151;
+  --color-text-muted: #6b7280;
+
+  /* Акцент */
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
+  --color-accent-bg: #eff6ff;
+  --color-accent-soft: #dbeafe;
+  --color-accent-dashed: #93c5fd;
+
+  /* Совпадение */
+  --color-match-high-text: #166534;
+  --color-match-high-bg: #dcfce7;
+  --color-match-mid-text: #9a3412;
+  --color-match-mid-bg: #ffedd5;
+
+  /* Предупреждение */
+  --color-warning-bg: #fff7ed;
+  --color-warning-border: #fed7aa;
+  --color-warning-text: #7c2d12;
+
+  /* Опасное действие */
+  --color-danger: #b91c1c;
+
+  /* Радиусы */
+  --radius-tag: 8px;
+  --radius-field: 10px;
+  --radius-button: 12px;
+  --radius-button-lg: 14px;
+  --radius-card: 14px;
+  --radius-section: 16px;
+  --radius-panel: 20px;
+
+  /* Размеры */
+  --control-min-height: 44px;
+  --button-height: 52px;
+  --button-height-lg: 54px;
+}
