@@ -10,36 +10,61 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
   background: var(--color-text);
   color: #fff;
-
-  svg {
-    width: 20px;
-    height: 20px;
-  }
 }
 
 .name {
-  font-size: 17px;
   font-weight: 700;
 }
 
-@include mobile {
+.md {
   .mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
 
     svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
     }
   }
 
   .name {
-    font-size: 18px;
+    font-size: 17px;
+  }
+
+  @include mobile {
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    .name {
+      font-size: 18px;
+    }
+  }
+}
+
+.sm {
+  .mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .name {
+    font-size: 16px;
   }
 }

@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate, redirect } from 'react-router'
 import { LoginPage } from '@/pages/login'
 import { tokenStorage } from '@/shared/api'
 import { ROUTES } from '@/shared/config'
+import { AppLayout } from '@/widgets/app-layout'
 
 function requireAuth() {
   if (!tokenStorage.hasSession()) {
@@ -25,7 +26,15 @@ export const router = createBrowserRouter([
   },
   {
     loader: requireAuth,
-    children: [{ path: ROUTES.resumes, element: <p>Резюме — экран в разработке</p> }],
+    element: <AppLayout />,
+    children: [
+      { path: ROUTES.vacancies, element: <p>Вакансии — экран в разработке</p> },
+      { path: ROUTES.vacancy, element: <p>Вакансия — экран в разработке</p> },
+      { path: ROUTES.resumes, element: <p>Резюме — экран в разработке</p> },
+      { path: ROUTES.resumeNew, element: <p>Новое резюме — экран в разработке</p> },
+      { path: ROUTES.resumeEdit, element: <p>Редактирование резюме — экран в разработке</p> },
+      { path: ROUTES.profile, element: <p>Профиль — экран в разработке</p> },
+    ],
   },
   {
     path: '*',

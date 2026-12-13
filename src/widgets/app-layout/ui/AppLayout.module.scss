@@ -1,0 +1,131 @@
+@use '@/shared/styles/breakpoints' as *;
+
+// Mobile-first: по умолчанию — мобилка (нижнее меню),
+// с 768px — десктоп (боковое меню слева).
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+// Отступы у каждого экрана свои (в макетах они разные),
+// поэтому main их не задаёт.
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Боковое меню (десктоп) ---------- */
+
+.sidebar {
+  display: none;
+}
+
+.sidebarLogo {
+  padding: 0 8px 20px;
+}
+
+.sidebarLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--control-min-height);
+  padding: 0 12px;
+  border-radius: var(--radius-field);
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.sidebarLinkActive {
+  &,
+  &:hover {
+    background: var(--color-accent-bg);
+    color: var(--color-accent-strong);
+    font-weight: 600;
+  }
+}
+
+/* ---------- Нижнее меню (мобилка) ---------- */
+
+.bottomNav {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  // Отступ под «полоску» iPhone. Работает вместе с viewport-fit=cover в index.html.
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.bottomLink {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+}
+
+.bottomLinkActive {
+  &,
+  &:hover {
+    color: var(--color-accent-strong);
+    font-weight: 700;
+  }
+}
+
+/* ---------- Десктоп ---------- */
+
+@include desktop {
+  .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 24px 16px;
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .bottomNav {
+    display: none;
+  }
+}
