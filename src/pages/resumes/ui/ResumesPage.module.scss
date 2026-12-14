@@ -41,20 +41,6 @@
   gap: 16px;
 }
 
-.status {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 0;
-  font-size: 15px;
-  color: var(--color-text-secondary);
-
-  p {
-    margin: 0;
-  }
-}
-
 @include desktop {
   .page {
     gap: 28px;

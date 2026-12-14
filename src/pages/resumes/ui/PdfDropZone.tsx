@@ -1,5 +1,6 @@
 import { type DragEvent, useState } from 'react'
 import { MAX_RESUMES } from '@/entities/resume'
+import { ErrorText } from '@/shared/ui/error-text'
 import { UploadIcon } from '@/shared/ui/icons'
 import { useResumeUpload } from '../model/useResumeUpload'
 import styles from './PdfDropZone.module.scss'
@@ -89,11 +90,7 @@ export const PdfDropZone = ({ isLimitReached }: { isLimitReached: boolean }) => 
         )}
       </label>
 
-      {error && (
-        <p className={styles.error} role="alert">
-          {error}
-        </p>
-      )}
+      {error && <ErrorText>{error}</ErrorText>}
     </div>
   )
 }

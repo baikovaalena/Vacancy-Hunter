@@ -11,6 +11,7 @@ import {
 } from '@/entities/resume'
 import { ROUTES } from '@/shared/config'
 import { Button } from '@/shared/ui/button'
+import { ErrorText } from '@/shared/ui/error-text'
 import { Input } from '@/shared/ui/input'
 import { Textarea } from '@/shared/ui/textarea'
 import { EMPTY_EXPERIENCE } from '../model/constants'
@@ -86,11 +87,7 @@ export const ResumeForm = ({ resume }: IProps) => {
         </Button>
       </section>
 
-      {saving.isError && (
-        <p className={styles.error} role="alert">
-          Не удалось сохранить резюме. Попробуйте ещё раз.
-        </p>
-      )}
+      {saving.isError && <ErrorText>Не удалось сохранить резюме. Попробуйте ещё раз.</ErrorText>}
 
       <div className={styles.footer}>
         <Button

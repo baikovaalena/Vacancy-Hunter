@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import { meQuery } from '@/entities/user'
 import { useLogout } from '@/features/logout'
 import { Button } from '@/shared/ui/button'
+import { Status } from '@/shared/ui/status'
 import { ProfileCard } from './ProfileCard'
 import { ProfileForm } from './ProfileForm'
 import styles from './ProfilePage.module.scss'
@@ -15,16 +16,9 @@ export const ProfilePage = () => {
     <div className={styles.page}>
       <h1 className={styles.title}>Профиль</h1>
 
-      {isPending && <p className={styles.status}>Загружаем профиль…</p>}
+      {isPending && <Status text="Загружаем профиль…" />}
 
-      {isError && (
-        <div className={styles.status}>
-          <p>Не удалось загрузить профиль.</p>
-          <Button variant="secondary" size="sm" onClick={() => refetch()}>
-            Повторить
-          </Button>
-        </div>
-      )}
+      {isError && <Status text="Не удалось загрузить профиль." onRetry={refetch} />}
 
       {user && (
         <>

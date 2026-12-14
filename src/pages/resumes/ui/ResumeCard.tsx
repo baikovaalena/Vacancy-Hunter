@@ -6,6 +6,7 @@ import { ROUTES } from '@/shared/config'
 import { formatRelativeDate } from '@/shared/lib/date'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
+import { ErrorText } from '@/shared/ui/error-text'
 import { Tag } from '@/shared/ui/tag'
 import styles from './ResumeCard.module.scss'
 
@@ -70,9 +71,9 @@ export const ResumeCard = ({ resume }: { resume: IResumeListItem }) => {
       )}
 
       {deletion.isError && (
-        <p className={styles.error} role="alert">
+        <ErrorText className={styles.error}>
           Не удалось удалить резюме. Попробуйте ещё раз.
-        </p>
+        </ErrorText>
       )}
     </Card>
   )

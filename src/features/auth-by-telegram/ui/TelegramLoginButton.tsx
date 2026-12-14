@@ -1,4 +1,5 @@
 import { Button } from '@/shared/ui/button'
+import { ErrorText } from '@/shared/ui/error-text'
 import { TelegramIcon } from '@/shared/ui/icons'
 import { useTelegramLogin } from '../model/useTelegramLogin'
 import styles from './TelegramLoginButton.module.scss'
@@ -23,11 +24,7 @@ export const TelegramLoginButton = ({ className }: IProps) => {
         <TelegramIcon />
         {isPending ? 'Входим…' : 'Войти через Telegram'}
       </Button>
-      {error && (
-        <p className={styles.error} role="alert">
-          {error}
-        </p>
-      )}
+      {error && <ErrorText className={styles.error}>{error}</ErrorText>}
     </div>
   )
 }

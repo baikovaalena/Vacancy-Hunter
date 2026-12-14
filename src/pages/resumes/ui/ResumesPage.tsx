@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { MAX_RESUMES, resumesQuery } from '@/entities/resume'
 import { ROUTES } from '@/shared/config'
 import { Button } from '@/shared/ui/button'
+import { Status } from '@/shared/ui/status'
 import { PdfDropZone } from './PdfDropZone'
 import { ResumeCard } from './ResumeCard'
 import styles from './ResumesPage.module.scss'
@@ -43,16 +44,9 @@ export const ResumesPage = () => {
         Заполнить вручную
       </Button>
 
-      {isPending && <p className={styles.status}>Загружаем резюме…</p>}
+      {isPending && <Status text="Загружаем резюме…" />}
 
-      {isError && (
-        <div className={styles.status}>
-          <p>Не удалось загрузить резюме.</p>
-          <Button variant="secondary" size="sm" onClick={() => refetch()}>
-            Повторить
-          </Button>
-        </div>
-      )}
+      {isError && <Status text="Не удалось загрузить резюме." onRetry={refetch} />}
 
       {resumes && resumes.length > 0 && (
         <div className={styles.list}>

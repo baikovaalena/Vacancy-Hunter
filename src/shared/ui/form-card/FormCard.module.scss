@@ -1,0 +1,32 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.remove {
+  align-self: flex-start;
+}
+
+@include desktop {
+  .root {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .grid {
+    gap: 14px;
+  }
+}

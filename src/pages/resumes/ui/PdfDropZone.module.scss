@@ -66,12 +66,6 @@
   color: var(--color-accent-strong);
 }
 
-.error {
-  margin: 0;
-  font-size: 14px;
-  color: var(--color-danger);
-}
-
 @include desktop {
   .zone {
     flex-direction: column;

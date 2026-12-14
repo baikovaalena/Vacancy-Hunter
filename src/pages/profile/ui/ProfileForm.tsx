@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { meQuery, updateMe, type IUser } from '@/entities/user'
 import { Button } from '@/shared/ui/button'
+import { ErrorText } from '@/shared/ui/error-text'
 import { Input } from '@/shared/ui/input'
 import { EMPTY_EDUCATION } from '../model/constants'
 import { toFormValues, toUserUpdateInput } from '../model/formValues'
@@ -63,11 +64,7 @@ export const ProfileForm = ({ user }: IProps) => {
         </Button>
       </section>
 
-      {saving.isError && (
-        <p className={styles.error} role="alert">
-          Не удалось сохранить профиль. Попробуйте ещё раз.
-        </p>
-      )}
+      {saving.isError && <ErrorText>Не удалось сохранить профиль. Попробуйте ещё раз.</ErrorText>}
 
       <div className={styles.footer}>
         {saving.isSuccess && <p className={styles.success}>Изменения сохранены</p>}

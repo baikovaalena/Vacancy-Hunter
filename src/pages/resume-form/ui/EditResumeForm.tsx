@@ -3,9 +3,8 @@ import { Link } from 'react-router'
 import { resumeQuery } from '@/entities/resume'
 import { ApiError } from '@/shared/api'
 import { ROUTES } from '@/shared/config'
-import { Button } from '@/shared/ui/button'
+import { Status } from '@/shared/ui/status'
 import { ResumeForm } from './ResumeForm'
-import styles from './ResumeFormPage.module.scss'
 
 interface IProps {
   id: string
@@ -15,27 +14,19 @@ export const EditResumeForm = ({ id }: IProps) => {
   const { data: resume, isPending, isError, error, refetch } = useQuery(resumeQuery(id))
 
   if (isPending) {
-    return <p className={styles.status}>Загружаем резюме…</p>
+    return <Status text="Загружаем резюме…" />
   }
 
   if (error instanceof ApiError && error.status === 404) {
     return (
-      <div className={styles.status}>
-        <p>Резюме не найдено.</p>
+      <Status text="Резюме не найдено.">
         <Link to={ROUTES.resumes}>Вернуться к списку резюме</Link>
-      </div>
+      </Status>
     )
   }
 
   if (isError) {
-    return (
-      <div className={styles.status}>
-        <p>Не удалось загрузить резюме.</p>
-        <Button variant="secondary" size="sm" onClick={() => refetch()}>
-          Повторить
-        </Button>
-      </div>
-    )
+    return <Status text="Не удалось загрузить резюме." onRetry={refetch} />
   }
 
   return <ResumeForm resume={resume} />
