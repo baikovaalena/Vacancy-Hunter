@@ -7,7 +7,7 @@ interface IProps {
   className?: string
 }
 
-export function TelegramLoginButton({ className }: IProps) {
+export const TelegramLoginButton = ({ className }: IProps) => {
   const { login, isPending, error } = useTelegramLogin()
 
   return (

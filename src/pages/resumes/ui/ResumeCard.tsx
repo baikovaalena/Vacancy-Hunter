@@ -9,7 +9,7 @@ import { Card } from '@/shared/ui/card'
 import { Tag } from '@/shared/ui/tag'
 import styles from './ResumeCard.module.scss'
 
-export function ResumeCard({ resume }: { resume: IResumeListItem }) {
+export const ResumeCard = ({ resume }: { resume: IResumeListItem }) => {
   const queryClient = useQueryClient()
   const [isConfirming, setIsConfirming] = useState(false)
 

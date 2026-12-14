@@ -6,14 +6,14 @@ import { ROUTES, TELEGRAM_BOT_ID } from '@/shared/config'
 import { preloadTelegramWidget, requestTelegramAuth } from '@/shared/lib/telegram'
 import { loginByTelegram } from '../api/loginByTelegram'
 
-function getErrorMessage(error: unknown): string {
+const getErrorMessage = (error: unknown): string => {
   if (error instanceof ApiError && error.status === 401) {
     return 'Telegram не подтвердил вход. Попробуйте ещё раз.'
   }
   return 'Не удалось войти. Попробуйте ещё раз.'
 }
 
-export function useTelegramLogin() {
+export const useTelegramLogin = () => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [isAuthorizing, setIsAuthorizing] = useState(false)

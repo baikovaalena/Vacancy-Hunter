@@ -2,19 +2,19 @@ import { queryOptions } from '@tanstack/react-query'
 import { apiRequest } from '@/shared/api'
 import type { IResume, IResumeInput, IResumeListItem } from '../model/types'
 
-export function getResumes() {
+export const getResumes = () => {
   return apiRequest<IResumeListItem[]>('/resumes')
 }
 
-export function createResume(input: IResumeInput) {
+export const createResume = (input: IResumeInput) => {
   return apiRequest<IResume>('/resumes', { method: 'POST', body: input })
 }
 
-export function deleteResume(id: string) {
+export const deleteResume = (id: string) => {
   return apiRequest<void>(`/resumes/${id}`, { method: 'DELETE' })
 }
 
-export function parseResumePdf(file: File) {
+export const parseResumePdf = (file: File) => {
   const body = new FormData()
   body.append('file', file)
 

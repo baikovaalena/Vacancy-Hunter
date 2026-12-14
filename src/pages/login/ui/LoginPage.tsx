@@ -4,7 +4,7 @@ import { Logo } from '@/shared/ui/logo'
 import { LOGIN_STEPS } from '../model/steps'
 import styles from './LoginPage.module.scss'
 
-export function LoginPage() {
+export const LoginPage = () => {
   return (
     <div className={styles.page}>
       <header className={styles.header}>

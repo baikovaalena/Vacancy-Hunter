@@ -5,7 +5,7 @@ export interface IProps extends SVGProps<SVGSVGElement> {
 }
 
 /** Базовая обёртка для stroke-иконок 24×24. Цвет берётся из currentColor. */
-export function Icon({ size = 20, children, ...rest }: IProps) {
+export const Icon = ({ size = 20, children, ...rest }: IProps) => {
   return (
     <svg
       aria-hidden="true"

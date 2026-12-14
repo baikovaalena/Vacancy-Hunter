@@ -6,7 +6,7 @@ interface IProps {
   hint: ReactNode
 }
 
-export function ZoneText({ title, hint }: IProps) {
+export const ZoneText = ({ title, hint }: IProps) => {
   return (
     <span className={styles.text}>
       <span className={styles.title}>{title}</span>

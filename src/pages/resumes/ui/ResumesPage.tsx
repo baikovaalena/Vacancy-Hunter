@@ -7,7 +7,7 @@ import { PdfDropZone } from './PdfDropZone'
 import { ResumeCard } from './ResumeCard'
 import styles from './ResumesPage.module.scss'
 
-export function ResumesPage() {
+export const ResumesPage = () => {
   const navigate = useNavigate()
   const { data: resumes, isPending, isError, refetch } = useQuery(resumesQuery)
 

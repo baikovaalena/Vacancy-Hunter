@@ -5,7 +5,7 @@ import { useResumeUpload } from '../model/useResumeUpload'
 import styles from './PdfDropZone.module.scss'
 import { ZoneText } from './ZoneText'
 
-export function PdfDropZone({ isLimitReached }: { isLimitReached: boolean }) {
+export const PdfDropZone = ({ isLimitReached }: { isLimitReached: boolean }) => {
   const { upload, isParsing, isSaving, error } = useResumeUpload()
   const [isDragOver, setIsDragOver] = useState(false)
 

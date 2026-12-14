@@ -8,14 +8,14 @@ interface IProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean
 }
 
-export function Button({
+export const Button = ({
   variant = 'primary',
   size = 'md',
   fullWidth = false,
   className,
   type = 'button',
   ...rest
-}: IProps) {
+}: IProps) => {
   const classes = [
     styles.button,
     styles[variant],

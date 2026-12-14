@@ -5,7 +5,7 @@ import { ApiError } from '@/shared/api'
 
 const TOO_LARGE_MESSAGE = `Файл больше ${MAX_PDF_SIZE_MB} МБ. Загрузите файл поменьше.`
 
-function getParseErrorMessage(error: Error) {
+const getParseErrorMessage = (error: Error) => {
   const status = error instanceof ApiError ? error.status : null
 
   if (status === 400) {
@@ -23,7 +23,7 @@ function getParseErrorMessage(error: Error) {
   return 'Не удалось прочитать файл. Попробуйте ещё раз или заполните вручную.'
 }
 
-export function useResumeUpload() {
+export const useResumeUpload = () => {
   const queryClient = useQueryClient()
   const [fileError, setFileError] = useState<string | null>(null)
 

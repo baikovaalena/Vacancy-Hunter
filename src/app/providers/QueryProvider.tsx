@@ -6,6 +6,6 @@ interface IProps {
   children: ReactNode
 }
 
-export function QueryProvider({ children }: IProps) {
+export const QueryProvider = ({ children }: IProps) => {
   return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 }

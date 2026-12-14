@@ -6,7 +6,7 @@ interface IProps {
   size?: TLogoSize
 }
 
-export function Logo({ size = 'md' }: IProps) {
+export const Logo = ({ size = 'md' }: IProps) => {
   return (
     <div className={`${styles.logo} ${styles[size]}`}>
       <div className={styles.mark}>

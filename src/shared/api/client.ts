@@ -12,7 +12,7 @@ let refreshing: Promise<boolean> | null = null
  * false — сессия недействительна, нужно выходить на /login.
  * Временные сбои (нет сети, 5xx) бросают ошибку: токены остаются, запрос просто падает.
  */
-async function refresh(): Promise<boolean> {
+const refresh = async (): Promise<boolean> => {
   const refreshToken = tokenStorage.getRefreshToken()
   if (!refreshToken) {
     return false
@@ -47,7 +47,7 @@ async function refresh(): Promise<boolean> {
  * Запускает refresh, только если он ещё не идёт.
  * Если уже идёт — возвращает тот же промис, и все ждут один результат.
  */
-function refreshOnce(): Promise<boolean> {
+const refreshOnce = (): Promise<boolean> => {
   if (refreshing === null) {
     refreshing = refresh().finally(() => {
       // refresh закончился (успешно или нет) — следующий 401 запустит новый
@@ -58,7 +58,7 @@ function refreshOnce(): Promise<boolean> {
   return refreshing
 }
 
-function send(path: string, { body, ...init }: TRequestOptions) {
+const send = (path: string, { body, ...init }: TRequestOptions) => {
   const headers = new Headers(init.headers)
   const token = tokenStorage.getAccessToken()
   if (token) {
@@ -82,10 +82,10 @@ function send(path: string, { body, ...init }: TRequestOptions) {
  * (POST /auth/refresh) и повторяем. Refresh-токен отклонён — выходим на /login;
  * нет сети или 5xx на refresh — ошибка пробрасывается, сессия сохраняется.
  */
-export async function apiRequest<T = unknown>(
+export const apiRequest = async <T = unknown>(
   path: string,
   options: TRequestOptions = {},
-): Promise<T> {
+): Promise<T> => {
   const hadToken = tokenStorage.getAccessToken() !== null
   let response = await send(path, options)
 

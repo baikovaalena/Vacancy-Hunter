@@ -3,11 +3,11 @@ import { Logo } from '@/shared/ui/logo'
 import { NAV_ITEMS } from '../model/navigation'
 import styles from './AppLayout.module.scss'
 
-function linkClassName(base: string, active: string) {
+const linkClassName = (base: string, active: string) => {
   return ({ isActive }: { isActive: boolean }) => (isActive ? `${base} ${active}` : base)
 }
 
-export function AppLayout() {
+export const AppLayout = () => {
   const { pathname } = useLocation()
   const isMenuScreen = NAV_ITEMS.some((item) => item.to === pathname)
 

@@ -2,7 +2,7 @@ import { RouterProvider } from 'react-router/dom'
 import { QueryProvider } from './providers/QueryProvider'
 import { router } from './router'
 
-function App() {
+const App = () => {
   return (
     <QueryProvider>
       <RouterProvider router={router} />

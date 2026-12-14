@@ -7,21 +7,21 @@ import { ROUTES } from '@/shared/config'
 import { AppLayout } from '@/widgets/app-layout'
 import { queryClient } from './providers/queryClient'
 
-function requireAuth() {
+const requireAuth = () => {
   if (!tokenStorage.hasSession()) {
     throw redirect(ROUTES.login)
   }
   return null
 }
 
-function redirectIfAuthorized() {
+const redirectIfAuthorized = () => {
   if (tokenStorage.hasSession()) {
     throw redirect(ROUTES.resumes)
   }
   return null
 }
 
-async function requireFreeResumeSlot() {
+const requireFreeResumeSlot = async () => {
   const resumes = await queryClient.ensureQueryData(resumesQuery).catch(() => [])
   if (resumes.length >= MAX_RESUMES) {
     throw redirect(ROUTES.resumes)

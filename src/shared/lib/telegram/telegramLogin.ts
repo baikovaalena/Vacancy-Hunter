@@ -5,7 +5,7 @@ const WIDGET_SRC = 'https://telegram.org/js/telegram-widget.js?22'
 let widgetPromise: Promise<void> | null = null
 
 /** Загружает скрипт виджета заранее, чтобы по клику окно открылось сразу */
-export function preloadTelegramWidget(): Promise<void> {
+export const preloadTelegramWidget = (): Promise<void> => {
   widgetPromise ??= new Promise((resolve, reject) => {
     const script = document.createElement('script')
     script.src = WIDGET_SRC
@@ -25,7 +25,7 @@ export function preloadTelegramWidget(): Promise<void> {
  * Вызывать прямо в обработчике клика: если скрипт уже загружен, await не выполняется,
  * окно открывается синхронно, и браузер не заблокирует его как всплывающее.
  */
-export async function requestTelegramAuth(botId: string): Promise<ITelegramAuthData | null> {
+export const requestTelegramAuth = async (botId: string): Promise<ITelegramAuthData | null> => {
   if (!window.Telegram?.Login) {
     await preloadTelegramWidget()
   }
