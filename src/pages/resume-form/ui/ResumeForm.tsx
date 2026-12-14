@@ -80,10 +80,10 @@ export const ResumeForm = ({ resume }: IProps) => {
           />
         ))}
 
-        <button type="button" className={styles.add} onClick={() => append(EMPTY_EXPERIENCE)}>
+        <Button variant="dashed" onClick={() => append(EMPTY_EXPERIENCE)}>
           <span className="desktop-only">+ Добавить место работы</span>
           <span className="mobile-only">+ Место работы</span>
-        </button>
+        </Button>
       </section>
 
       {saving.isError && (

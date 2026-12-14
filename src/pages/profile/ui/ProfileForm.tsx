@@ -57,10 +57,10 @@ export const ProfileForm = ({ user }: IProps) => {
           />
         ))}
 
-        <button type="button" className={styles.add} onClick={() => append(EMPTY_EDUCATION)}>
+        <Button variant="dashed" onClick={() => append(EMPTY_EDUCATION)}>
           <span className="desktop-only">+ Добавить образование</span>
           <span className="mobile-only">+ Образование</span>
-        </button>
+        </Button>
       </section>
 
       {saving.isError && (

@@ -43,29 +43,6 @@
   color: var(--color-text-secondary);
 }
 
-.logout {
-  flex: none;
-  min-height: var(--control-min-height);
-  padding: 0 16px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-field);
-  background: var(--color-surface);
-  color: var(--color-danger);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    background: var(--color-surface-muted);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
-
 @include desktop {
   .card {
     flex-wrap: wrap;

@@ -1,6 +1,6 @@
-import clsx from 'clsx'
 import { useState } from 'react'
 import type { IUser } from '@/entities/user'
+import { Button } from '@/shared/ui/button'
 import styles from './ProfileCard.module.scss'
 
 interface IProps {
@@ -39,14 +39,14 @@ export const ProfileCard = ({ user, isLoggingOut, onLogout }: IProps) => {
         </span>
       </div>
 
-      <button
-        type="button"
-        className={clsx(styles.logout, 'desktop-only')}
+      <Button
+        variant="dangerOutline"
+        className="desktop-only"
         disabled={isLoggingOut}
         onClick={onLogout}
       >
         Выйти
-      </button>
+      </Button>
     </section>
   )
 }

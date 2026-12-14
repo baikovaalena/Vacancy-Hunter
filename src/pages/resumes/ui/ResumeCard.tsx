@@ -63,9 +63,9 @@ export const ResumeCard = ({ resume }: { resume: IResumeListItem }) => {
           <Link to={generatePath(ROUTES.resumeEdit, { id: resume.id })} className={styles.edit}>
             Редактировать
           </Link>
-          <button type="button" className={styles.delete} onClick={() => setIsConfirming(true)}>
+          <Button variant="dangerText" size="sm" onClick={() => setIsConfirming(true)}>
             Удалить
-          </button>
+          </Button>
         </div>
       )}
 

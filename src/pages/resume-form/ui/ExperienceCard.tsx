@@ -1,5 +1,6 @@
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { MONTH_YEAR_PATTERN } from '@/shared/lib/date'
+import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Textarea } from '@/shared/ui/textarea'
 import type { IExperienceFormValues, IResumeFormValues } from '../model/types'
@@ -51,10 +52,10 @@ export const ExperienceCard = ({ index, register, errors, onRemove }: IProps) =>
 
       <Textarea label="Чем занимались" rows={2} {...register(`experiences.${index}.description`)} />
 
-      <button type="button" className={styles.remove} onClick={onRemove}>
+      <Button variant="dangerText" size="sm" className={styles.remove} onClick={onRemove}>
         <span className="desktop-only">Удалить место работы</span>
         <span className="mobile-only">Удалить</span>
-      </button>
+      </Button>
     </div>
   )
 }

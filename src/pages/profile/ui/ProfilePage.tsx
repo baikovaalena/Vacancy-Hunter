@@ -33,14 +33,14 @@ export const ProfilePage = () => {
         </>
       )}
 
-      <button
-        type="button"
+      <Button
+        variant="dangerText"
         className={clsx(styles.logout, 'mobile-only')}
         disabled={isLoggingOut}
         onClick={logout}
       >
         Выйти
-      </button>
+      </Button>
     </div>
   )
 }

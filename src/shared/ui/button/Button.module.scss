@@ -81,3 +81,37 @@
     color: var(--color-accent-strong);
   }
 }
+
+.dashed {
+  border: 1px dashed var(--color-accent-dashed);
+  border-radius: var(--radius-field);
+  background: var(--color-accent-bg);
+  color: var(--color-accent-strong);
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent-soft);
+  }
+}
+
+.dangerText {
+  padding: 0 4px;
+  background: none;
+  color: var(--color-danger);
+  font-weight: 400;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+}
+
+.dangerOutline {
+  padding: 0 16px;
+  border-color: var(--color-border);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  color: var(--color-danger);
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-muted);
+  }
+}

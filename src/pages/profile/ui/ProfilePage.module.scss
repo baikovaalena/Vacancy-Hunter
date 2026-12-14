@@ -30,19 +30,7 @@
 }
 
 .logout {
-  min-height: var(--control-min-height);
-  border: none;
-  background: none;
-  color: var(--color-danger);
-  font: inherit;
-  font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
 }
 
 @include desktop {

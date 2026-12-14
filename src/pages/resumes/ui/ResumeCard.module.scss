@@ -54,21 +54,6 @@
   text-decoration: none;
 }
 
-.delete {
-  min-height: var(--control-min-height);
-  padding: 0 4px;
-  border: none;
-  background: none;
-  color: var(--color-danger);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
-}
-
 .question {
   flex: 1;
   font-size: 14px;

@@ -1,4 +1,5 @@
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
+import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Select } from '@/shared/ui/select'
 import { EDUCATION_LEVEL_OPTIONS, YEAR_PATTERN } from '../model/constants'
@@ -48,9 +49,9 @@ export const EducationCard = ({ index, register, errors, onRemove }: IProps) => 
         />
       </div>
 
-      <button type="button" className={styles.remove} onClick={onRemove}>
+      <Button variant="dangerText" size="sm" className={styles.remove} onClick={onRemove}>
         Удалить
-      </button>
+      </Button>
     </div>
   )
 }
