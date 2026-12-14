@@ -6,8 +6,16 @@ export const getResumes = () => {
   return apiRequest<IResumeListItem[]>('/resumes')
 }
 
+export const getResume = (id: string) => {
+  return apiRequest<IResume>(`/resumes/${id}`)
+}
+
 export const createResume = (input: IResumeInput) => {
   return apiRequest<IResume>('/resumes', { method: 'POST', body: input })
+}
+
+export const updateResume = (id: string, input: IResumeInput) => {
+  return apiRequest<IResume>(`/resumes/${id}`, { method: 'PATCH', body: input })
 }
 
 export const deleteResume = (id: string) => {
@@ -25,3 +33,10 @@ export const resumesQuery = queryOptions({
   queryKey: ['resumes'],
   queryFn: getResumes,
 })
+
+export const resumeQuery = (id: string) => {
+  return queryOptions({
+    queryKey: ['resumes', id],
+    queryFn: () => getResume(id),
+  })
+}

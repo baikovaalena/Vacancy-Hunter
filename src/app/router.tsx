@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, redirect } from 'react-router'
 import { MAX_RESUMES, resumesQuery } from '@/entities/resume'
 import { LoginPage } from '@/pages/login'
+import { ResumeFormPage } from '@/pages/resume-form'
 import { ResumesPage } from '@/pages/resumes'
 import { tokenStorage } from '@/shared/api'
 import { ROUTES } from '@/shared/config'
@@ -45,9 +46,9 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.resumeNew,
         loader: requireFreeResumeSlot,
-        element: <p>Новое резюме — экран в разработке</p>,
+        element: <ResumeFormPage />,
       },
-      { path: ROUTES.resumeEdit, element: <p>Редактирование резюме — экран в разработке</p> },
+      { path: ROUTES.resumeEdit, element: <ResumeFormPage /> },
       { path: ROUTES.profile, element: <p>Профиль — экран в разработке</p> },
     ],
   },

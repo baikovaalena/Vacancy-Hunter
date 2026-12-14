@@ -1,0 +1,56 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.remove {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-danger);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@include desktop {
+  .card {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .grid {
+    gap: 14px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .remove {
+    padding: 0 4px;
+  }
+}
