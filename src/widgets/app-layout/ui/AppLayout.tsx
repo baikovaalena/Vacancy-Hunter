@@ -1,10 +1,11 @@
+import clsx from 'clsx'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { Logo } from '@/shared/ui/logo'
 import { NAV_ITEMS } from '../model/navigation'
 import styles from './AppLayout.module.scss'
 
 const linkClassName = (base: string, active: string) => {
-  return ({ isActive }: { isActive: boolean }) => (isActive ? `${base} ${active}` : base)
+  return ({ isActive }: { isActive: boolean }) => clsx(base, isActive && active)
 }
 
 export const AppLayout = () => {

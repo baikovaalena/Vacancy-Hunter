@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import { TelegramLoginButton } from '@/features/auth-by-telegram'
 import { LockIcon } from '@/shared/ui/icons'
 import { Logo } from '@/shared/ui/logo'
@@ -35,11 +36,13 @@ export const LoginPage = () => {
                   <span className="desktop-only">{String(index + 1).padStart(2, '0')}</span>
                   <span className="mobile-only">{index + 1}</span>
                 </span>
-                <span className={`${styles.stepBody} desktop-only`}>
+                <span className={clsx(styles.stepBody, 'desktop-only')}>
                   <span className={styles.stepTitle}>{step.title}</span>
                   <span className={styles.stepDescription}>{step.description}</span>
                 </span>
-                <span className={`${styles.stepMobileText} mobile-only`}>{step.mobileText}</span>
+                <span className={clsx(styles.stepMobileText, 'mobile-only')}>
+                  {step.mobileText}
+                </span>
               </li>
             ))}
           </ol>
