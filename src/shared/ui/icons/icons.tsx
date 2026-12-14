@@ -36,6 +36,14 @@ export const ChevronLeftIcon = (props: IProps) => {
   )
 }
 
+export const ChevronDownIcon = (props: IProps) => {
+  return (
+    <Icon {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </Icon>
+  )
+}
+
 export const UploadIcon = (props: IProps) => {
   return (
     <Icon {...props}>

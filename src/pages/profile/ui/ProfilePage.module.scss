@@ -1,0 +1,58 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+
+  p {
+    margin: 0;
+  }
+}
+
+.logout {
+  min-height: var(--control-min-height);
+  border: none;
+  background: none;
+  color: var(--color-danger);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@include desktop {
+  .page {
+    gap: 24px;
+    max-width: calc(820px + 96px);
+    padding: 40px 48px 48px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,31 @@
+@use '@/shared/styles/field' as *;
+
+.label {
+  @include field-label;
+}
+
+.control {
+  position: relative;
+  display: block;
+}
+
+.select {
+  @include field-control;
+  min-height: var(--control-min-height);
+  padding-right: 36px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.error {
+  @include field-error;
+}

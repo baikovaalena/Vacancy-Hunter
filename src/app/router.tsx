@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, redirect } from 'react-router'
 import { MAX_RESUMES, resumesQuery } from '@/entities/resume'
 import { LoginPage } from '@/pages/login'
+import { ProfilePage } from '@/pages/profile'
 import { ResumeFormPage } from '@/pages/resume-form'
 import { ResumesPage } from '@/pages/resumes'
 import { tokenStorage } from '@/shared/api'
@@ -49,7 +50,7 @@ export const router = createBrowserRouter([
         element: <ResumeFormPage />,
       },
       { path: ROUTES.resumeEdit, element: <ResumeFormPage /> },
-      { path: ROUTES.profile, element: <p>Профиль — экран в разработке</p> },
+      { path: ROUTES.profile, element: <ProfilePage /> },
     ],
   },
   {

@@ -1,2 +1,9 @@
 export { Icon } from './Icon'
-export { BriefcaseIcon, ChevronLeftIcon, LockIcon, TelegramIcon, UploadIcon } from './icons'
+export {
+  BriefcaseIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  LockIcon,
+  TelegramIcon,
+  UploadIcon,
+} from './icons'
