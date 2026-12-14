@@ -1,0 +1,14 @@
+@use '@/shared/styles/field' as *;
+
+.label {
+  @include field-label;
+}
+
+.input {
+  @include field-control;
+  min-height: var(--control-min-height);
+}
+
+.error {
+  @include field-error;
+}

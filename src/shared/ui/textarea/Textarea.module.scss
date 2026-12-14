@@ -1,0 +1,15 @@
+@use '@/shared/styles/field' as *;
+
+.label {
+  @include field-label;
+}
+
+.textarea {
+  @include field-control;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.error {
+  @include field-error;
+}

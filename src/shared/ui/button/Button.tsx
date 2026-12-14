@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import styles from './Button.module.scss'
 import type { ButtonHTMLAttributes } from 'react'
 import type { TButtonSize, TButtonVariant } from './types'
@@ -16,15 +17,13 @@ export const Button = ({
   type = 'button',
   ...rest
 }: IProps) => {
-  const classes = [
+  const classes = clsx(
     styles.button,
     styles[variant],
     styles[size],
     fullWidth && styles.fullWidth,
     className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+  )
 
   return <button type={type} className={classes} {...rest} />
 }
