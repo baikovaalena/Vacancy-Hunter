@@ -3,11 +3,11 @@ import { TelegramIcon } from '@/shared/ui/icons'
 import { useTelegramLogin } from '../model/useTelegramLogin'
 import styles from './TelegramLoginButton.module.scss'
 
-interface ITelegramLoginButtonProps {
+interface IProps {
   className?: string
 }
 
-export function TelegramLoginButton({ className }: ITelegramLoginButtonProps) {
+export function TelegramLoginButton({ className }: IProps) {
   const { login, isPending, error } = useTelegramLogin()
 
   return (

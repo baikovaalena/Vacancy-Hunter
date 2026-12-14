@@ -1,11 +1,11 @@
 import type { SVGProps } from 'react'
 
-export interface IIconProps extends SVGProps<SVGSVGElement> {
+export interface IProps extends SVGProps<SVGSVGElement> {
   size?: number
 }
 
 /** Базовая обёртка для stroke-иконок 24×24. Цвет берётся из currentColor. */
-export function Icon({ size = 20, children, ...rest }: IIconProps) {
+export function Icon({ size = 20, children, ...rest }: IProps) {
   return (
     <svg
       aria-hidden="true"

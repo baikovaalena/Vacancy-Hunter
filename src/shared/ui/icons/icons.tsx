@@ -1,6 +1,6 @@
-import { Icon, type IIconProps } from './Icon'
+import { Icon, type IProps } from './Icon'
 
-export function TelegramIcon(props: IIconProps) {
+export function TelegramIcon(props: IProps) {
   return (
     <Icon {...props}>
       <path d="M21 4 3 11l6 2 2 6 3-4 5 4z" />
@@ -9,7 +9,7 @@ export function TelegramIcon(props: IIconProps) {
   )
 }
 
-export function LockIcon(props: IIconProps) {
+export function LockIcon(props: IProps) {
   return (
     <Icon {...props}>
       <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -18,7 +18,7 @@ export function LockIcon(props: IIconProps) {
   )
 }
 
-export function BriefcaseIcon(props: IIconProps) {
+export function BriefcaseIcon(props: IProps) {
   return (
     <Icon {...props}>
       <path d="M4 7h16v12H4z" />
@@ -28,7 +28,7 @@ export function BriefcaseIcon(props: IIconProps) {
   )
 }
 
-export function UploadIcon(props: IIconProps) {
+export function UploadIcon(props: IProps) {
   return (
     <Icon {...props}>
       <path d="M12 16V4" />

@@ -1,2 +1,2 @@
 export { Button } from './Button'
-export type { IButtonProps, TButtonSize, TButtonVariant } from './types'
+export type { TButtonSize, TButtonVariant } from './types'

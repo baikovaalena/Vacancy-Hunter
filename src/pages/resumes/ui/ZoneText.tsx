@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import styles from './ZoneText.module.scss'
 
-interface IZoneTextProps {
+interface IProps {
   title: ReactNode
   hint: ReactNode
 }
 
-export function ZoneText({ title, hint }: IZoneTextProps) {
+export function ZoneText({ title, hint }: IProps) {
   return (
     <span className={styles.text}>
       <span className={styles.title}>{title}</span>

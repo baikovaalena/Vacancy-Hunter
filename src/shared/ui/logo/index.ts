@@ -1,2 +1,2 @@
 export { Logo } from './Logo'
-export type { ILogoProps, TLogoSize } from './types'
+export type { TLogoSize } from './types'

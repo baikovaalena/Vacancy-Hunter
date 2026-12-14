@@ -1,8 +1,12 @@
 import { BriefcaseIcon } from '@/shared/ui/icons'
 import styles from './Logo.module.scss'
-import type { ILogoProps } from './types'
+import type { TLogoSize } from './types'
 
-export function Logo({ size = 'md' }: ILogoProps) {
+interface IProps {
+  size?: TLogoSize
+}
+
+export function Logo({ size = 'md' }: IProps) {
   return (
     <div className={`${styles.logo} ${styles[size]}`}>
       <div className={styles.mark}>
