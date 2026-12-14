@@ -14,15 +14,15 @@ export function LoginPage() {
       <main className={styles.main}>
         <section className={styles.intro}>
           <h1 className={styles.title}>
-            Вакансии из ваших <span className={styles.desktopOnly}>Telegram-</span>каналов — уже с
+            Вакансии из ваших <span className="desktop-only">Telegram-</span>каналов — уже с
             сопроводительным
           </h1>
           <p className={styles.lead}>
-            <span className={styles.desktopOnly}>
+            <span className="desktop-only">
               Читаем каналы, на которые вы подписаны, сверяем вакансии с вашим резюме и к каждой
               подходящей пишем сопроводительное письмо.
             </span>
-            <span className={styles.mobileOnly}>
+            <span className="mobile-only">
               Мы читаем каналы, на которые вы подписаны, находим вакансии под ваше резюме и пишем к
               каждой сопроводительное письмо.
             </span>
@@ -32,16 +32,14 @@ export function LoginPage() {
             {LOGIN_STEPS.map((step, index) => (
               <li key={step.title} className={styles.step}>
                 <span className={styles.stepNumber} aria-hidden="true">
-                  <span className={styles.desktopOnly}>{String(index + 1).padStart(2, '0')}</span>
-                  <span className={styles.mobileOnly}>{index + 1}</span>
+                  <span className="desktop-only">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="mobile-only">{index + 1}</span>
                 </span>
-                <span className={`${styles.stepBody} ${styles.desktopOnly}`}>
+                <span className={`${styles.stepBody} desktop-only`}>
                   <span className={styles.stepTitle}>{step.title}</span>
                   <span className={styles.stepDescription}>{step.description}</span>
                 </span>
-                <span className={`${styles.stepMobileText} ${styles.mobileOnly}`}>
-                  {step.mobileText}
-                </span>
+                <span className={`${styles.stepMobileText} mobile-only`}>{step.mobileText}</span>
               </li>
             ))}
           </ol>

@@ -1,0 +1,10 @@
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--color-surface-muted);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+}

@@ -1,0 +1,76 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  display: none;
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+
+  p {
+    margin: 0;
+  }
+}
+
+@include desktop {
+  .page {
+    max-width: calc(960px + 2 * 48px);
+    gap: 28px;
+    padding: 40px 48px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    display: block;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

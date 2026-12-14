@@ -29,8 +29,10 @@
   }
 }
 
-.md {
-  height: var(--control-min-height);
+.sm {
+  padding: 0 14px;
+  border-radius: var(--radius-field);
+  font-size: 14px;
 }
 
 .lg {
@@ -62,12 +64,11 @@
 }
 
 .danger {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-danger);
+  background: var(--color-danger);
+  color: #fff;
 
   &:hover:not(:disabled) {
-    background: #fef2f2;
+    background: var(--color-danger-strong);
   }
 }
 

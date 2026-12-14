@@ -1,0 +1,35 @@
+@use '@/shared/styles/breakpoints' as *;
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+@include desktop {
+  .text {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 17px;
+  }
+
+  .hint {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

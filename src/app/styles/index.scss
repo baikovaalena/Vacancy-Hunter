@@ -1,3 +1,5 @@
+@use '@/shared/styles/breakpoints' as *;
+
 :root {
   font-family: var(--font-family);
   line-height: 1.5;
@@ -23,5 +25,17 @@ a {
 
   &:hover {
     color: var(--color-accent-strong);
+  }
+}
+
+.desktop-only {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.mobile-only {
+  @include desktop {
+    display: none !important;
   }
 }

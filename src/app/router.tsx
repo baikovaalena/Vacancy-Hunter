@@ -1,8 +1,11 @@
 import { createBrowserRouter, Navigate, redirect } from 'react-router'
+import { MAX_RESUMES, resumesQuery } from '@/entities/resume'
 import { LoginPage } from '@/pages/login'
+import { ResumesPage } from '@/pages/resumes'
 import { tokenStorage } from '@/shared/api'
 import { ROUTES } from '@/shared/config'
 import { AppLayout } from '@/widgets/app-layout'
+import { queryClient } from './providers/queryClient'
 
 function requireAuth() {
   if (!tokenStorage.hasSession()) {
@@ -13,6 +16,14 @@ function requireAuth() {
 
 function redirectIfAuthorized() {
   if (tokenStorage.hasSession()) {
+    throw redirect(ROUTES.resumes)
+  }
+  return null
+}
+
+async function requireFreeResumeSlot() {
+  const resumes = await queryClient.ensureQueryData(resumesQuery).catch(() => [])
+  if (resumes.length >= MAX_RESUMES) {
     throw redirect(ROUTES.resumes)
   }
   return null
@@ -30,8 +41,12 @@ export const router = createBrowserRouter([
     children: [
       { path: ROUTES.vacancies, element: <p>Вакансии — экран в разработке</p> },
       { path: ROUTES.vacancy, element: <p>Вакансия — экран в разработке</p> },
-      { path: ROUTES.resumes, element: <p>Резюме — экран в разработке</p> },
-      { path: ROUTES.resumeNew, element: <p>Новое резюме — экран в разработке</p> },
+      { path: ROUTES.resumes, element: <ResumesPage /> },
+      {
+        path: ROUTES.resumeNew,
+        loader: requireFreeResumeSlot,
+        element: <p>Новое резюме — экран в разработке</p>,
+      },
       { path: ROUTES.resumeEdit, element: <p>Редактирование резюме — экран в разработке</p> },
       { path: ROUTES.profile, element: <p>Профиль — экран в разработке</p> },
     ],

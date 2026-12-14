@@ -1,10 +1,8 @@
-import type { ButtonHTMLAttributes } from 'react'
 import styles from './Button.module.scss'
+import type { ButtonHTMLAttributes } from 'react'
+import type { TButtonSize, TButtonVariant } from './types'
 
-export type TButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost'
-export type TButtonSize = 'md' | 'lg'
-
-export type TButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: TButtonVariant
   size?: TButtonSize
   fullWidth?: boolean
@@ -17,7 +15,7 @@ export function Button({
   className,
   type = 'button',
   ...rest
-}: TButtonProps) {
+}: IButtonProps) {
   const classes = [
     styles.button,
     styles[variant],
