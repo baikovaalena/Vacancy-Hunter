@@ -1,7 +1,6 @@
 export interface ILoginStep {
   title: string
   description: string
-  /** На мобилке шаг показывается одной строкой с другим текстом */
   mobileText: string
 }
 

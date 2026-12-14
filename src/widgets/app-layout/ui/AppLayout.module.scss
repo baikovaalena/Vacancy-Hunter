@@ -109,6 +109,8 @@
   .layout {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
+    max-width: 1440px;
+    margin-inline: auto;
   }
 
   .sidebar {
