@@ -6,7 +6,7 @@
 
 - React 19, React Router
 - TanStack Query
-- React Hook Form + Zod
+- React Hook Form
 - SCSS
 - ESLint + Prettier
 

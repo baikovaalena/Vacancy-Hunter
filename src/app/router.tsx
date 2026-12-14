@@ -7,7 +7,7 @@ import { ResumesPage } from '@/pages/resumes'
 import { tokenStorage } from '@/shared/api'
 import { ROUTES } from '@/shared/config'
 import { AppLayout } from '@/widgets/app-layout'
-import { queryClient } from './providers/queryClient'
+import { queryClient } from './queryClient'
 
 const requireAuth = () => {
   if (!tokenStorage.hasSession()) {

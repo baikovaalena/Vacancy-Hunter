@@ -1,4 +1,3 @@
-export { Icon } from './Icon'
 export {
   BriefcaseIcon,
   ChevronDownIcon,

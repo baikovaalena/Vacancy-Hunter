@@ -4,10 +4,6 @@ import { Logo } from '@/shared/ui/logo'
 import { NAV_ITEMS } from '../model/navigation'
 import styles from './AppLayout.module.scss'
 
-const linkClassName = (base: string, active: string) => {
-  return ({ isActive }: { isActive: boolean }) => clsx(base, isActive && active)
-}
-
 export const AppLayout = () => {
   const { pathname } = useLocation()
   const isMenuScreen = NAV_ITEMS.some((item) => item.to === pathname)
@@ -22,7 +18,9 @@ export const AppLayout = () => {
           <NavLink
             key={item.to}
             to={item.to}
-            className={linkClassName(styles.sidebarLink, styles.sidebarLinkActive)}
+            className={({ isActive }) =>
+              clsx(styles.sidebarLink, isActive && styles.sidebarLinkActive)
+            }
           >
             {item.label}
           </NavLink>
@@ -39,7 +37,9 @@ export const AppLayout = () => {
             <NavLink
               key={item.to}
               to={item.to}
-              className={linkClassName(styles.bottomLink, styles.bottomLinkActive)}
+              className={({ isActive }) =>
+                clsx(styles.bottomLink, isActive && styles.bottomLinkActive)
+              }
             >
               {item.label}
             </NavLink>

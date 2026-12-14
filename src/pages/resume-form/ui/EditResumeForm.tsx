@@ -18,7 +18,7 @@ export const EditResumeForm = ({ id }: IProps) => {
     return <p className={styles.status}>Загружаем резюме…</p>
   }
 
-  if (isError && error instanceof ApiError && error.status === 404) {
+  if (error instanceof ApiError && error.status === 404) {
     return (
       <div className={styles.status}>
         <p>Резюме не найдено.</p>

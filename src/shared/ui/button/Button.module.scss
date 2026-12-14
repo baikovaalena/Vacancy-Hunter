@@ -72,16 +72,6 @@
   }
 }
 
-.ghost {
-  background: transparent;
-  color: var(--color-accent);
-
-  &:hover:not(:disabled) {
-    background: var(--color-accent-bg);
-    color: var(--color-accent-strong);
-  }
-}
-
 .dashed {
   border: 1px dashed var(--color-accent-dashed);
   border-radius: var(--radius-field);

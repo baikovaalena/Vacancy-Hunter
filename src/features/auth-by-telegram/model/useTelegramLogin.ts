@@ -1,11 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { tokenStorage } from '@/shared/api'
+import { ApiError, tokenStorage } from '@/shared/api'
 import { ROUTES, TELEGRAM_BOT_ID } from '@/shared/config'
 import { preloadTelegramWidget, requestTelegramAuth } from '@/shared/lib/telegram'
 import { loginByTelegram } from '../api/loginByTelegram'
-import { getErrorMessage } from './loginErrors'
+
+const getErrorMessage = (error: Error) => {
+  if (error instanceof ApiError && error.status === 401) {
+    return 'Telegram не подтвердил вход. Попробуйте ещё раз.'
+  }
+  return 'Не удалось войти. Попробуйте ещё раз.'
+}
 
 export const useTelegramLogin = () => {
   const navigate = useNavigate()

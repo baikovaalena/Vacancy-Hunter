@@ -5,11 +5,12 @@ import type { TLogoSize } from './types'
 
 interface IProps {
   size?: TLogoSize
+  className?: string
 }
 
-export const Logo = ({ size = 'md' }: IProps) => {
+export const Logo = ({ size = 'md', className }: IProps) => {
   return (
-    <div className={clsx(styles.logo, styles[size])}>
+    <div className={clsx(styles.logo, styles[size], className)}>
       <div className={styles.mark}>
         <BriefcaseIcon />
       </div>

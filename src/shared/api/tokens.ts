@@ -12,12 +12,12 @@ export const tokenStorage = {
 
   hasSession: () => localStorage.getItem(REFRESH_KEY) !== null,
 
-  set({ accessToken, refreshToken }: IAuthTokens) {
+  set: ({ accessToken, refreshToken }: IAuthTokens) => {
     localStorage.setItem(ACCESS_KEY, accessToken)
     localStorage.setItem(REFRESH_KEY, refreshToken)
   },
 
-  clear() {
+  clear: () => {
     localStorage.removeItem(ACCESS_KEY)
     localStorage.removeItem(REFRESH_KEY)
   },

@@ -1,7 +1,6 @@
 export {
   createResume,
   deleteResume,
-  getResume,
   parseResumePdf,
   resumeQuery,
   resumesQuery,
